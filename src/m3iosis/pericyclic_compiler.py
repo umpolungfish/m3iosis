@@ -98,9 +98,9 @@ class Cobordism:
 # ── IMASM Protocol Word ────────────────────────────────────────
 
 IMASM_OPCODES = {
-    "VINIT": "⊢", "TANCH": "◇", "AFWD": "≻", "AREV": "≺",
-    "CLINK": "●", "IMSCRIB": "⊙", "FSPLIT": "+", "FFUSE": "×",
-    "EVALT": "⊞", "EVALF": "⊟", "ENGAGR": "⊗", "IFIX": "¬",
+    "VINIT": "⊢", "TANCH": "⊣", "AFWD": "≻", "AREV": "≺",
+    "CLINK": "⋈", "IMSCRIB": "⊙", "FSPLIT": "∈", "FFUSE": "∋",
+    "EVALT": "⊤", "EVALF": "⊥", "ENGAGR": "⊞", "IFIX": "⊡",
 }
 
 REVERSE_IMASM = {v: k for k, v in IMASM_OPCODES.items()}
@@ -329,7 +329,7 @@ class PericyclicCompiler:
         
         The Frobenius condition μ∘δ=id means this protocol closes (returns to start).
         """
-        word = ["⊙", "≻", "+", "×", "¬"]  # IMSCRIB → AFWD → FSPLIT → FFUSE → IFIX
+        word = ["⊙", "≻", "∈", "∋", "⊡"]  # IMSCRIB → AFWD → FSPLIT → FFUSE → IFIX
         ops = [REVERSE_IMASM[g] for g in word]
         
         return {
@@ -357,7 +357,7 @@ class PericyclicCompiler:
         Pericyclic crossing protocol: g⊗g → 1 via μ, then δ splits back.
         Models the [2+2] cycloaddition of two π-systems to σ-framework.
         """
-        word = ["◇", "×", "⊢", "+", "●"]  # TANCH → FFUSE → VINIT → FSPLIT → CLINK
+        word = ["⊣", "∋", "⊢", "∈", "⋈"]  # TANCH → FFUSE → VINIT → FSPLIT → CLINK
         ops = [REVERSE_IMASM[g] for g in word]
         
         return {
@@ -382,7 +382,7 @@ class PericyclicCompiler:
     
     def _protocol_pairing(self, label: str) -> Dict[str, Any]:
         """Frobenius pairing protocol: ε ∘ μ — the non-degenerate inner product."""
-        word = ["⊢", "×", "⊟", "¬"]
+        word = ["⊢", "∋", "⊥", "⊡"]
         ops = [REVERSE_IMASM[g] for g in word]
         
         return {
@@ -403,7 +403,7 @@ class PericyclicCompiler:
     
     def _protocol_monad(self, label: str) -> Dict[str, Any]:
         """Monad unit laws: μ ∘ η = id = μ ∘ (η ⊗ id)."""
-        word = ["⊙", "⊢", "×", "⊙", "◇", "×", "¬"]
+        word = ["⊙", "⊢", "∋", "⊙", "⊣", "∋", "⊡"]
         ops = [REVERSE_IMASM[g] for g in word]
         
         return {

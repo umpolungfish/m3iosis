@@ -1,0 +1,21 @@
+{
+  "name": "winding_2pi_principle",
+  "tuple": "",
+  "tier": "O\u2080",
+  "physics_projection": "Unknown",
+  "distance_to_winding": -1.0,
+  "distance_mahalanobis": -1.0,
+  "distance_breakdown": [],
+  "promotions_to_O_inf": [],
+  "demotions_to_O_inf": [],
+  "promotion_signature": [],
+  "open_clink_l8_gaps": [],
+  "gap_details": [],
+  "c_score": 0.0,
+  "at_criticality": false,
+  "frobenius_closed": false,
+  "sic_povm_alignment": "error",
+  "closure_radius": 1.0,
+  "bridge_count": 0,
+  "bridges": []
+}

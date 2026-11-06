@@ -30,15 +30,15 @@ from enum import Enum
 class Opcode(Enum):
     VINIT   = "⊢"   # initialize vacuum
     IMSCRIB = "⊙"   # self-referential identity
-    FSPLIT  = "◇"   # comultiplication (δ)
-    EVALT   = "+"   # coherent convergence
-    EVALF   = "×"   # decoherent divergence
+    FSPLIT  = "∈"   # comultiplication (δ)
+    EVALT   = "⊤"   # coherent convergence
+    EVALF   = "⊥"   # decoherent divergence
     ENGAGR  = "⊞"   # non-commutative braiding / paradox
-    FFUSE   = "●"   # multiplication (μ)
-    CLINK   = "="   # superoperator composition
+    FFUSE   = "∋"   # multiplication (μ)
+    CLINK   = "⋈"   # superoperator composition
     AFWD    = "≻"   # unitary evolution
     AREV    = "≺"   # adjoint symmetry
-    IFIX    = "¬"   # trace record
+    IFIX    = "⊡"   # trace record
     TANCH   = "⊣"   # holographic boundary closure
 
     @property
