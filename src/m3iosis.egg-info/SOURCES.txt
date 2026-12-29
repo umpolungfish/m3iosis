@@ -37,6 +37,7 @@ src/m3iosis/merge_full.py
 src/m3iosis/numnifold.py
 src/m3iosis/pericyclic_compiler.py
 src/m3iosis/pericyclic_frobenoid.py
+src/m3iosis/positional_order.py
 src/m3iosis/render_carrier_diagram.py
 src/m3iosis/residual_analysis.py
 src/m3iosis/simulation.py
